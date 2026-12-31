@@ -68,3 +68,13 @@ npm test
 ## License
 
 MIT — see [LICENSE](LICENSE). Security policy: [SECURITY.md](SECURITY.md).
+
+---
+
+## Related local-first tools
+
+- [env-hygiene](https://github.com/Gzeu/env-hygiene)
+- [sql-guard](https://github.com/Gzeu/sql-guard)
+- [diff-pulse](https://github.com/Gzeu/diff-pulse)
+
+Built as part of the local-first, zero-dependency toolkit family: deterministic CLI + browser workbench, no accounts or API keys.
