@@ -1,0 +1,45 @@
+/* Declarative rule registry and severity scoring. Pure, no I/O. */
+export const TOOL = "config-diff";
+export const VERSION = "1.0.0";
+export const SEVERITY_WEIGHT = { high: 25, warn: 10, info: 2 };
+export const RULES = [
+  {
+    "id": "KEY_CHANGED",
+    "level": "warn",
+    "message": "Changed debug → release",
+    "fix": "Review MODE and align it with the documented KEY_CHANGED rule."
+  },
+  {
+    "id": "KEY_ADDED",
+    "level": "info",
+    "message": "New key = sk-p…(32)",
+    "fix": "Review API_KEY and align it with the documented KEY_ADDED rule."
+  },
+  {
+    "id": "KEY_REMOVED",
+    "level": "high",
+    "message": "Key removed (was 1)",
+    "fix": "Review OLD_FLAG and align it with the documented KEY_REMOVED rule."
+  }
+];
+
+export function scoreReport(report){
+  const items = Array.isArray(report && report.items) ? report.items : [];
+  const counts = { high: 0, warn: 0, info: 0 };
+  let penalty = 0;
+  items.forEach(function(f){
+    const level = Object.prototype.hasOwnProperty.call(SEVERITY_WEIGHT, f.level) ? f.level : 'info';
+    counts[level] += 1;
+    penalty += SEVERITY_WEIGHT[level];
+  });
+  const score = Math.max(0, Math.min(100, 100 - penalty));
+  const grade = score >= 90 ? 'A' : score >= 75 ? 'B' : score >= 60 ? 'C' : score >= 40 ? 'D' : 'E';
+  return { score: score, grade: grade, counts: counts };
+}
+
+export function rulesFromFindings(report){
+  const byId = {}; RULES.forEach(function(r){ byId[r.id] = r; });
+  const used = {};
+  (report && report.items || []).forEach(function(f){ used[f.id || 'RULE'] = true; });
+  return Object.keys(used).map(function(id){ return byId[id] || { id: id, level: 'info', message: id, fix: 'Inspect the documented input contract.' }; });
+}

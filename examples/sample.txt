@@ -1,0 +1,4 @@
+-MODE=debug
++MODE=release
++API_KEY=sk-proj-abcdefghijklmnopqrstuvwx
+-OLD_FLAG=1
