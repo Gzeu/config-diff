@@ -1,0 +1,67 @@
+{
+  "tool": "config-diff",
+  "version": "1.0.0",
+  "summary": "3 keys compared: 1 added, 1 removed, 1 changed.",
+  "metrics": {
+    "keys": 3,
+    "added": 1,
+    "removed": 1,
+    "changed": 1,
+    "findings": 3,
+    "bytes": 80,
+    "lines": 5,
+    "checksum": "e90fac57",
+    "score": 63,
+    "grade": "C",
+    "high": 1,
+    "warn": 1,
+    "info": 1
+  },
+  "score": 63,
+  "grade": "C",
+  "counts": {
+    "high": 1,
+    "warn": 1,
+    "info": 1
+  },
+  "items": [
+    {
+      "id": "KEY_CHANGED",
+      "level": "warn",
+      "where": "MODE",
+      "message": "Changed debug → release"
+    },
+    {
+      "id": "KEY_ADDED",
+      "level": "info",
+      "where": "API_KEY",
+      "message": "New key = sk-p…(32)"
+    },
+    {
+      "id": "KEY_REMOVED",
+      "level": "high",
+      "where": "OLD_FLAG",
+      "message": "Key removed (was 1)"
+    }
+  ],
+  "rules": [
+    {
+      "id": "KEY_CHANGED",
+      "level": "warn",
+      "message": "Changed debug → release",
+      "fix": "Review MODE and align it with the documented KEY_CHANGED rule."
+    },
+    {
+      "id": "KEY_ADDED",
+      "level": "info",
+      "message": "New key = sk-p…(32)",
+      "fix": "Review API_KEY and align it with the documented KEY_ADDED rule."
+    },
+    {
+      "id": "KEY_REMOVED",
+      "level": "high",
+      "message": "Key removed (was 1)",
+      "fix": "Review OLD_FLAG and align it with the documented KEY_REMOVED rule."
+    }
+  ]
+}
